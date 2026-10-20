@@ -18,7 +18,9 @@ window.TRAVEL = [
   { country: "ニュージーランド", flag: "🇳🇿", folder: "new-zealand", photos: [] },
   { country: "カナダ", flag: "🇨🇦", folder: "canada", photos: [] },
   { country: "アメリカ", flag: "🇺🇸", folder: "usa", photos: [] },
-  { country: "台湾", flag: "🇹🇼", folder: "taiwan", photos: [] },
+  { country: "台湾", flag: "🇹🇼", folder: "taiwan", photos: [
+    { file: "jiufen.jpg", place: "九份" },
+  ] },
   { country: "イギリス", flag: "🇬🇧", folder: "uk", photos: [] },
   { country: "フランス", flag: "🇫🇷", folder: "france", photos: [] },
   { country: "イタリア", flag: "🇮🇹", folder: "italy", photos: [] },
