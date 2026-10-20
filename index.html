@@ -27,8 +27,8 @@
       <a class="brand" href="/">Kazuma Ohgo</a>
       <nav class="nav" aria-label="メイン">
         <a href="/#hobbies">趣味</a>
-        <a href="/#research">研究</a>
         <a href="/#apps">アプリ</a>
+        <a href="/#research">研究</a>
         <a href="/#publications">論文・発表</a>
         <a href="/#about">経歴</a>
         <a href="/#skills">スキル</a>
@@ -81,49 +81,9 @@
         </div>
       </section>
 
-      <section class="block" id="research">
-        <div class="block-head">
-          <span class="no">02</span>
-          <h2>研究</h2>
-          <span class="en">Research</span>
-        </div>
-
-        <h3 class="research-title">微分可能鏡像法に基づく頭部・室内伝達関数の同時推定</h3>
-        <p class="research-en">Joint Estimation of Head-Related and Room Transfer Functions Based on Differentiable Image Source Method</p>
-        <div class="research-summary">
-          <p>人が部屋で聞く音には、部屋による音の変化（室内伝達関数、RTF）と、頭や体による音の変化（頭部伝達関数、HRTF）の両方が含まれています。両耳で録音した音と音源信号から、この2つを同時に推定する研究です。</p>
-          <p>部屋は物理モデル（鏡像法）、HRTFは実測HRTFの辞書による統計モデルで表し、ガウス分布による最尤推定で1つの確率モデルにまとめました。従来法と比較して推定精度の向上を確認しています。</p>
-        </div>
-        <dl class="meta-list">
-          <div><dt>発表</dt><dd>APSIPA ASC 2026（採択）・音学シンポジウム 2026・関西合同音声ゼミ</dd></div>
-          <div><dt>分野</dt><dd>音響信号処理・機械学習</dd></div>
-        </dl>
-
-        <div class="slides" data-slides>
-          <div class="slides-stage" tabindex="0" role="region" aria-roledescription="スライド" aria-label="研究紹介スライド（← → キーで切り替え）">
-            <figure class="slide" data-title="研究内容"><img src="/assets/research/slide-1.jpg" width="1600" height="900" draggable="false" alt="研究内容：両耳での観測音と音源信号を入力に、室内伝達関数（RTF）と頭部伝達関数（HRTF）を推定する。部屋の壁での反射と、頭部での反射・回折を示した図。"></figure>
-            <figure class="slide" data-title="背景"><img src="/assets/research/slide-2.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="背景：リアルな音響には個人に即した頭部伝達関数が必要だが、測定には無響室で耳の中にマイクを配置する必要がある。"></figure>
-            <figure class="slide" data-title="目的・課題・手法"><img src="/assets/research/slide-3.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="目的は通常の部屋での頭部伝達関数の測定。観測音には室内伝達関数と頭部伝達関数の双方の影響があり単純な分離は困難なため、双方に制約をかけて分離・推定を目指す。"></figure>
-            <figure class="slide" data-title="提案手法"><img src="/assets/research/slide-4.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="提案手法：確率最大化基準に基づく機械学習。室内伝達関数を鏡像法、頭部伝達関数を実測HRTF辞書の基底で定式化し、ガウスモデルによる最尤推定に組み込む。ニューラルネットワークに盲目的に頼らず数理確率モデルを立式するため透明性が高い。"></figure>
-            <figure class="slide" data-title="提案手法：鏡像法・実測HRTFの辞書モデル・確率モデル"><img src="/assets/research/slide-5.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="室内伝達関数モデル（実音源・鏡像音源・吸音率）と頭部伝達関数モデル（HRTF辞書から推定HRTFを作る）の図。それぞれを統合する枠組みとしてガウス分布を導入し、未知パラメータを推定する。"></figure>
-            <figure class="slide" data-title="結果・学会発表"><img src="/assets/research/slide-6.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="結果：従来法と比較して推定精度の向上を確認。学会発表・投稿：音学シンポジウム2026、国際会議APSIPA 2026。"></figure>
-          </div>
-          <div class="slides-bar">
-            <button type="button" class="slides-btn" data-prev aria-label="前のスライド">←</button>
-            <span class="slides-count" aria-live="polite"><span data-current>1</span> / 6</span>
-            <button type="button" class="slides-btn" data-next aria-label="次のスライド">→</button>
-            <div class="slides-dots"></div>
-            <a class="slides-open" data-open href="/assets/research/slide-1.jpg" target="_blank" rel="noopener">拡大 ↗</a>
-          </div>
-          <p class="slides-caption" data-caption></p>
-        </div>
-
-        <p class="research-more"><a class="text-link" href="/research/hrtf-rtf/">研究の詳細（手法・実験結果）を見る →</a></p>
-      </section>
-
       <section class="block" id="apps">
         <div class="block-head">
-          <span class="no">03</span>
+          <span class="no">02</span>
           <h2>アプリ</h2>
           <span class="en">Apps</span>
         </div>
@@ -177,6 +137,46 @@
             </div>
           </a>
         </div>
+      </section>
+
+      <section class="block" id="research">
+        <div class="block-head">
+          <span class="no">03</span>
+          <h2>研究</h2>
+          <span class="en">Research</span>
+        </div>
+
+        <h3 class="research-title">微分可能鏡像法に基づく頭部・室内伝達関数の同時推定</h3>
+        <p class="research-en">Joint Estimation of Head-Related and Room Transfer Functions Based on Differentiable Image Source Method</p>
+        <div class="research-summary">
+          <p>人が部屋で聞く音には、部屋による音の変化（室内伝達関数、RTF）と、頭や体による音の変化（頭部伝達関数、HRTF）の両方が含まれています。両耳で録音した音と音源信号から、この2つを同時に推定する研究です。</p>
+          <p>部屋は物理モデル（鏡像法）、HRTFは実測HRTFの辞書による統計モデルで表し、ガウス分布による最尤推定で1つの確率モデルにまとめました。従来法と比較して推定精度の向上を確認しています。</p>
+        </div>
+        <dl class="meta-list">
+          <div><dt>発表</dt><dd>APSIPA ASC 2026（採択）・音学シンポジウム 2026・関西合同音声ゼミ</dd></div>
+          <div><dt>分野</dt><dd>音響信号処理・機械学習</dd></div>
+        </dl>
+
+        <div class="slides" data-slides>
+          <div class="slides-stage" tabindex="0" role="region" aria-roledescription="スライド" aria-label="研究紹介スライド（← → キーで切り替え）">
+            <figure class="slide" data-title="研究内容"><img src="/assets/research/slide-1.jpg" width="1600" height="900" draggable="false" alt="研究内容：両耳での観測音と音源信号を入力に、室内伝達関数（RTF）と頭部伝達関数（HRTF）を推定する。部屋の壁での反射と、頭部での反射・回折を示した図。"></figure>
+            <figure class="slide" data-title="背景"><img src="/assets/research/slide-2.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="背景：リアルな音響には個人に即した頭部伝達関数が必要だが、測定には無響室で耳の中にマイクを配置する必要がある。"></figure>
+            <figure class="slide" data-title="目的・課題・手法"><img src="/assets/research/slide-3.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="目的は通常の部屋での頭部伝達関数の測定。観測音には室内伝達関数と頭部伝達関数の双方の影響があり単純な分離は困難なため、双方に制約をかけて分離・推定を目指す。"></figure>
+            <figure class="slide" data-title="提案手法"><img src="/assets/research/slide-4.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="提案手法：確率最大化基準に基づく機械学習。室内伝達関数を鏡像法、頭部伝達関数を実測HRTF辞書の基底で定式化し、ガウスモデルによる最尤推定に組み込む。ニューラルネットワークに盲目的に頼らず数理確率モデルを立式するため透明性が高い。"></figure>
+            <figure class="slide" data-title="提案手法：鏡像法・実測HRTFの辞書モデル・確率モデル"><img src="/assets/research/slide-5.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="室内伝達関数モデル（実音源・鏡像音源・吸音率）と頭部伝達関数モデル（HRTF辞書から推定HRTFを作る）の図。それぞれを統合する枠組みとしてガウス分布を導入し、未知パラメータを推定する。"></figure>
+            <figure class="slide" data-title="結果・学会発表"><img src="/assets/research/slide-6.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="結果：従来法と比較して推定精度の向上を確認。学会発表・投稿：音学シンポジウム2026、国際会議APSIPA 2026。"></figure>
+          </div>
+          <div class="slides-bar">
+            <button type="button" class="slides-btn" data-prev aria-label="前のスライド">←</button>
+            <span class="slides-count" aria-live="polite"><span data-current>1</span> / 6</span>
+            <button type="button" class="slides-btn" data-next aria-label="次のスライド">→</button>
+            <div class="slides-dots"></div>
+            <a class="slides-open" data-open href="/assets/research/slide-1.jpg" target="_blank" rel="noopener">拡大 ↗</a>
+          </div>
+          <p class="slides-caption" data-caption></p>
+        </div>
+
+        <p class="research-more"><a class="text-link" href="/research/hrtf-rtf/">研究の詳細（手法・実験結果）を見る →</a></p>
       </section>
 
       <section class="block" id="publications">
