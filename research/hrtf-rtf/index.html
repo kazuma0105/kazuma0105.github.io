@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HRTF・RTFの同時推定 | Kazuma Ohgo</title>
+  <title>頭部・室内伝達関数の同時推定 | Kazuma Ohgo</title>
   <meta name="description" content="普通の部屋で録音した音から、頭部伝達関数（HRTF）と室内伝達関数（RTF）を同時に推定する研究。APSIPA ASC 2026 採択。研究背景、課題、提案手法、実験結果。">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="HRTF・RTFの同時推定 | Kazuma Ohgo">
+  <meta property="og:title" content="頭部・室内伝達関数の同時推定 | Kazuma Ohgo">
   <meta property="og:description" content="音響の物理モデルと統計的推定を組み合わせ、部屋で録音した音からHRTFとRTFを同時に推定する研究。APSIPA ASC 2026 採択。">
-  <meta property="og:url" content="https://kazuma0105.github.io/projects/hrtf-rtf/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://kazuma0105.github.io/research/hrtf-rtf/">
+  <meta property="og:image" content="https://kazuma0105.github.io/assets/research/slide-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/slides.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
@@ -22,10 +24,12 @@
     <div class="container">
       <a class="brand" href="/">Kazuma Ohgo</a>
       <nav class="nav" aria-label="メイン">
-        <a href="/#about">About</a>
-        <a href="/projects/" aria-current="page">Projects</a>
-        <a href="/#skills">Skills</a>
-        <a href="/#contact">Contact</a>
+        <a href="/#research" aria-current="page">研究</a>
+        <a href="/#apps">アプリ</a>
+        <a href="/#publications">論文・発表</a>
+        <a href="/#about">経歴</a>
+        <a href="/#skills">スキル</a>
+        <a href="/#contact">連絡先</a>
       </nav>
     </div>
   </header>
@@ -33,42 +37,37 @@
   <main id="main">
     <div class="container">
       <section class="project-hero">
-        <a class="crumb" href="/projects/">← Projects</a>
-        <p class="eyebrow">02 — Research / Machine Learning</p>
-        <div class="title-row"><h1>HRTF・RTFの同時推定</h1></div>
+        <a class="crumb" href="/#research">← 研究</a>
+        <p class="eyebrow">Research — Acoustic Signal Processing / Machine Learning</p>
+        <div class="title-row"><h1>微分可能鏡像法に基づく頭部・室内伝達関数の同時推定</h1></div>
         <p class="en-title">Joint Estimation of Head-Related and Room Transfer Functions Based on Differentiable Image Source Method</p>
         <p class="lead">普通の部屋で録音した音から、頭や耳による音の変化（HRTF）と、部屋の反射・残響による音の変化（RTF）を同時に推定する研究です。</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>第一著者（定式化・実装・実験）</dd></div>
-          <div><dt>Publication</dt><dd>APSIPA ASC 2026（採択）</dd></div>
+          <div><dt>Publication</dt><dd>APSIPA ASC 2026（採択）<br>音学シンポジウム 2026</dd></div>
           <div><dt>Authors</dt><dd>Kazuma Ohgo, Hiroyuki Ueda, Yosuke Ito, Kazuyoshi Yoshii</dd></div>
           <div><dt>Field</dt><dd>音響信号処理・機械学習</dd></div>
         </dl>
         <ul class="tags"><li>音響信号処理</li><li>統計モデル</li><li>微分可能シミュレーション</li><li>最尤推定</li><li>Python</li></ul>
 
-        <figure class="figure">
-          <svg viewBox="0 0 320 200" role="img" aria-label="部屋の中の音源から聴取者へ、直接音と壁での反射音が届く様子。反射音は壁の外側にある鏡像音源から届く音として計算する概念図">
-            <rect class="m-stroke" x="120" y="26" width="176" height="148"/>
-            <text class="m-text" x="128" y="42">WALLS α</text>
-            <circle class="m-ghost" cx="66" cy="74" r="8"/>
-            <text class="m-text" x="66" y="98" text-anchor="middle">IMAGE</text>
-            <text class="m-text" x="66" y="109" text-anchor="middle">SOURCE</text>
-            <line class="m-dash" x1="74.1" y1="76.7" x2="120" y2="92"/>
-            <circle class="m-ink" cx="170" cy="74" r="8"/>
-            <text class="m-text" x="170" y="62" text-anchor="middle">SOURCE</text>
-            <path class="m-stroke" d="M177.2 79.4 L240 127 M232 126 L240 127 L236.8 119.6"/>
-            <text class="m-text" x="214" y="98">DIRECT</text>
-            <path class="m-stroke" d="M161.5 77 L120 92 L237.8 131.3 M229.9 132.9 L237.8 131.3 L232.5 125.3"/>
-            <text class="m-text" x="138" y="136">REFLECTION</text>
-            <circle class="m-ink" cx="120" cy="92" r="2.5"/>
-            <circle class="m-paper" cx="252" cy="136" r="13"/>
-            <ellipse class="m-ink" cx="238.5" cy="136" rx="2.5" ry="5"/>
-            <ellipse class="m-ink" cx="265.5" cy="136" rx="2.5" ry="5"/>
-            <text class="m-text" x="252" y="164" text-anchor="middle">LISTENER</text>
-            <text class="m-text-ink" x="262" y="113">HRTF</text>
-          </svg>
-          <figcaption>直接音だけでなく、壁で反射した音（鏡像音源から届く音）にも、到来方向ごとのHRTFがかかる（概念図）</figcaption>
-        </figure>
+        <div class="slides" id="slides" data-slides>
+          <div class="slides-stage" tabindex="0" role="region" aria-roledescription="スライド" aria-label="研究紹介スライド（← → キーで切り替え）">
+            <figure class="slide" data-title="研究内容"><img src="/assets/research/slide-1.jpg" width="1600" height="900" draggable="false" alt="研究内容：両耳での観測音と音源信号を入力に、室内伝達関数（RTF）と頭部伝達関数（HRTF）を推定する。部屋の壁での反射と、頭部での反射・回折を示した図。"></figure>
+            <figure class="slide" data-title="背景"><img src="/assets/research/slide-2.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="背景：リアルな音響には個人に即した頭部伝達関数が必要だが、測定には無響室で耳の中にマイクを配置する必要がある。"></figure>
+            <figure class="slide" data-title="目的・課題・手法"><img src="/assets/research/slide-3.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="目的は通常の部屋での頭部伝達関数の測定。観測音には室内伝達関数と頭部伝達関数の双方の影響があり単純な分離は困難なため、双方に制約をかけて分離・推定を目指す。"></figure>
+            <figure class="slide" data-title="提案手法"><img src="/assets/research/slide-4.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="提案手法：確率最大化基準に基づく機械学習。室内伝達関数を鏡像法、頭部伝達関数を実測HRTF辞書の基底で定式化し、ガウスモデルによる最尤推定に組み込む。ニューラルネットワークに盲目的に頼らず数理確率モデルを立式するため透明性が高い。"></figure>
+            <figure class="slide" data-title="提案手法：鏡像法・実測HRTFの辞書モデル・確率モデル"><img src="/assets/research/slide-5.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="室内伝達関数モデル（実音源・鏡像音源・吸音率）と頭部伝達関数モデル（HRTF辞書から推定HRTFを作る）の図。それぞれを統合する枠組みとしてガウス分布を導入し、未知パラメータを推定する。"></figure>
+            <figure class="slide" data-title="結果・学会発表"><img src="/assets/research/slide-6.jpg" width="1600" height="900" draggable="false" loading="lazy" alt="結果：従来法と比較して推定精度の向上を確認。学会発表・投稿：音学シンポジウム2026、国際会議APSIPA 2026。"></figure>
+          </div>
+          <div class="slides-bar">
+            <button type="button" class="slides-btn" data-prev aria-label="前のスライド">←</button>
+            <span class="slides-count" aria-live="polite"><span data-current>1</span> / 6</span>
+            <button type="button" class="slides-btn" data-next aria-label="次のスライド">→</button>
+            <div class="slides-dots"></div>
+            <a class="slides-open" data-open href="/assets/research/slide-1.jpg" target="_blank" rel="noopener">拡大 ↗</a>
+          </div>
+          <p class="slides-caption" data-caption></p>
+        </div>
       </section>
     </div>
 
@@ -83,7 +82,6 @@
           <li><a href="#my-role">My Role</a></li>
           <li><a href="#challenges">Challenges</a></li>
           <li><a href="#results">Results</a></li>
-          <li><a href="#media">Media</a></li>
           <li><a href="#links">Links</a></li>
         </ol>
       </nav>
@@ -127,6 +125,8 @@
             <span class="vec">Σ</span><sub><var>f</var></sub> = <var>σ</var><sub><var>s</var></sub><sup>2</sup> <span class="vec">b</span><sub><var>f</var></sub><span class="vec">b</span><sub><var>f</var></sub><sup>H</sup> + <var>β</var><span class="vec">I</span>
           </div>
           <p class="math-caption">反射 <var>i</var> ごとに到来方向 Ω<sub><var>i</var></sub> のHRTFを適用した両耳の伝達関数（上）と、観測信号の空間共分散モデル（下）。<var>α</var>：壁の吸音率、<span class="vec">w</span>：HRTF基底の重み。</p>
+          <h3>ニューラルネットワークに頼りきらない設計</h3>
+          <p>ニューラルネットワークに盲目的に頼るのではなく、数理的な確率モデルとして立式しています。ブラックボックスが少なく、推定の根拠を説明しやすいこと、そして将来の拡張の余地を残せることを重視しました。</p>
         </section>
 
         <section class="doc-section" id="architecture">
@@ -212,24 +212,16 @@
             </div>
           </div>
           <p>吸音率の推定誤差（MAE）は比較手法の 0.094 から 0.064 に改善し、再構成した波形の形の近さ（SDR）も向上しました。一方で、振幅スペクトルの近さ（LSD）は比較手法を下回っており、より表現力の高いHRTFモデルや損失関数の再設計を今後の課題としています。</p>
-          <p>本研究の成果は、査読付き国際会議 <strong>APSIPA ASC 2026</strong> に論文として採択されました。</p>
-        </section>
-
-        <section class="doc-section" id="media">
-          <p class="section-label">Media</p>
-          <h2>図・資料</h2>
-          <div class="placeholder">
-            <span class="mono-label">Figures — coming soon</span>
-            <span>実験結果の比較グラフと発表資料は、論文の公開後に掲載予定です。</span>
-          </div>
+          <p>本研究の成果は音学シンポジウム 2026 で発表し、査読付き国際会議 <strong>APSIPA ASC 2026</strong> に論文として採択されました。</p>
         </section>
 
         <section class="doc-section" id="links">
           <p class="section-label">Links</p>
-          <h2>リンク</h2>
+          <h2>リンク・資料</h2>
           <ul class="link-list">
+            <li><span class="k">Slides</span><a href="#slides">研究紹介スライド（このページ上部）</a></li>
             <li><span class="k">Paper</span><span class="pending">会議録の公開後に掲載予定</span></li>
-            <li><span class="k">Slides</span><span class="pending">発表後に掲載予定</span></li>
+            <li><span class="k">Figures</span><span class="pending">実験結果の比較グラフは論文の公開後に掲載予定</span></li>
             <li><span class="k">Code</span><span class="pending">非公開</span></li>
           </ul>
         </section>
@@ -238,15 +230,15 @@
 
     <section class="more-projects">
       <div class="container">
-        <h2 class="subhead">Other Projects</h2>
+        <h2 class="subhead">Apps</h2>
         <div class="more-grid">
-          <a href="/projects/travel-planner/">
-            <p class="card-meta"><span>01</span><span>Personal Development / Web App</span></p>
-            <strong>旅行計画Webアプリ →</strong>
-          </a>
-          <a href="/projects/location-radio/">
-            <p class="card-meta"><span>03</span><span>Personal Development / iOS</span></p>
+          <a href="/apps/location-radio/">
+            <p class="card-meta"><span>01</span><span>iOS App / Flutter</span></p>
             <strong>Location Radio →</strong>
+          </a>
+          <a href="/apps/travel-planner/">
+            <p class="card-meta"><span>02</span><span>Web App / Python</span></p>
+            <strong>旅行計画Webアプリ →</strong>
           </a>
         </div>
       </div>
