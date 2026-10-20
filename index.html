@@ -16,6 +16,8 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/slides.js" defer></script>
+  <script src="/assets/travel/travel.js" defer></script>
+  <script src="/assets/js/travel.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">本文へスキップ</a>
@@ -24,6 +26,7 @@
     <div class="container narrow">
       <a class="brand" href="/">Kazuma Ohgo</a>
       <nav class="nav" aria-label="メイン">
+        <a href="/#hobbies">趣味</a>
         <a href="/#research">研究</a>
         <a href="/#apps">アプリ</a>
         <a href="/#publications">論文・発表</a>
@@ -60,9 +63,27 @@
         </ul>
       </section>
 
-      <section class="block" id="research">
+      <section class="block" id="hobbies">
         <div class="block-head">
           <span class="no">01</span>
+          <h2>趣味</h2>
+          <span class="en">Hobbies</span>
+        </div>
+        <div class="travel" data-travel>
+          <div class="travel-head">
+            <h3 class="hobby-title">旅行</h3>
+            <p class="travel-summary">訪れた国 <b data-travel-count>0</b> か国</p>
+          </div>
+          <p class="muted">旅行が好きで、これまでに訪れた国を載せています。<span data-travel-hint hidden>各国で撮った写真もあり、国のタグを押すとその国の写真だけを表示します。</span></p>
+          <div class="travel-tags" aria-label="訪れた国"></div>
+          <ul class="travel-grid"></ul>
+          <p class="travel-empty" hidden>この国の写真は準備中です。</p>
+        </div>
+      </section>
+
+      <section class="block" id="research">
+        <div class="block-head">
+          <span class="no">02</span>
           <h2>研究</h2>
           <span class="en">Research</span>
         </div>
@@ -102,7 +123,7 @@
 
       <section class="block" id="apps">
         <div class="block-head">
-          <span class="no">02</span>
+          <span class="no">03</span>
           <h2>アプリ</h2>
           <span class="en">Apps</span>
         </div>
@@ -160,7 +181,7 @@
 
       <section class="block" id="publications">
         <div class="block-head">
-          <span class="no">03</span>
+          <span class="no">04</span>
           <h2>論文・研究発表</h2>
           <span class="en">Publications</span>
         </div>
@@ -192,7 +213,7 @@
 
       <section class="block" id="about">
         <div class="block-head">
-          <span class="no">04</span>
+          <span class="no">05</span>
           <h2>経歴</h2>
           <span class="en">About</span>
         </div>
@@ -221,7 +242,7 @@
 
       <section class="block" id="skills">
         <div class="block-head">
-          <span class="no">05</span>
+          <span class="no">06</span>
           <h2>スキル</h2>
           <span class="en">Skills</span>
         </div>
@@ -271,7 +292,7 @@
 
       <section class="block" id="contact">
         <div class="block-head">
-          <span class="no">06</span>
+          <span class="no">07</span>
           <h2>連絡先</h2>
           <span class="en">Contact</span>
         </div>
