@@ -24,7 +24,9 @@ window.TRAVEL = [
   { country: "イギリス", flag: "🇬🇧", folder: "uk", photos: [] },
   { country: "フランス", flag: "🇫🇷", folder: "france", photos: [] },
   { country: "イタリア", flag: "🇮🇹", folder: "italy", photos: [] },
-  { country: "韓国", flag: "🇰🇷", folder: "korea", photos: [] },
+  { country: "韓国", flag: "🇰🇷", folder: "korea", photos: [
+    { file: "buchon-yukhoe.jpg", place: "부촌육회（プチョンユッケ）" },
+  ] },
   { country: "ベルギー", flag: "🇧🇪", folder: "belgium", photos: [] },
   { country: "タイ", flag: "🇹🇭", folder: "thailand", photos: [] },
 ];
