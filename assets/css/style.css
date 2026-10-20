@@ -246,6 +246,15 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 .profile { padding: 88px 0 8px; text-align: center; }
 
+.avatar {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
 .profile .eyebrow { margin: 0 0 22px; }
 
 .profile h1 {
@@ -281,6 +290,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 @media (max-width: 640px) {
   .profile { padding-top: 56px; }
+  .avatar { width: 112px; height: 112px; margin-bottom: 22px; }
   .intro { text-align: left; }
 }
 
