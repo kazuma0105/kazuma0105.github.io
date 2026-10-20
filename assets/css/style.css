@@ -841,7 +841,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .travel-summary { margin: 0; font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
 .travel-summary b { font-family: var(--mono); font-size: 1.125rem; color: var(--fg); }
 
-.travel-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.travel-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
 .travel-tag {
   display: inline-flex;
   align-items: center;
@@ -855,11 +855,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   font-size: 0.8125rem;
   line-height: 1.4;
 }
-button.travel-tag { cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s; }
-button.travel-tag:hover { border-color: var(--fg); }
-.travel-tag[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-.travel-tag .count { font-family: var(--mono); font-size: 0.6875rem; color: var(--faint); }
-.travel-tag[aria-pressed="true"] .count { color: inherit; opacity: 0.7; }
 
 .travel-grid {
   display: grid;
@@ -895,7 +890,6 @@ button.travel-tag:hover { border-color: var(--fg); }
   line-height: 1.4;
   text-align: left;
 }
-.travel-empty { margin-top: 16px; font-size: 0.875rem; color: var(--muted); }
 
 @media (max-width: 480px) {
   .travel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

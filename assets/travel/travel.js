@@ -1,32 +1,31 @@
-// 旅行で訪れた国と写真の一覧。トップページの「趣味」欄に表示される。
+// 旅行の趣味欄（トップページ）に表示するデータ。国の一覧と写真は別々に管理する。
 //
-// 国を追加する: 下の配列に { country, flag, folder, photos } を1件足す（写真がなくても国のタグは表示される）。
-// 写真を追加する: 写真を assets/travel/<folder>/ に、縮小版を assets/travel/<folder>/thumb/ に同じ名前で置き、
-//   photos に { file: "ファイル名.jpg", place: "撮影した場所", year: 2025 } を足す（place と year は省略可）。
+// countries: 訪れた国。タグとして並ぶだけで、写真とは連動しない。
+// photos:    旅先の写真。並べた順に表示される。
+//   file    assets/travel/ からのパス。縮小版は同じフォルダの thumb/ に同じ名前で置く
+//           （例: taiwan/jiufen.jpg と taiwan/thumb/jiufen.jpg）。
+//   country 任意。書くとキャプションに国旗と国名が付く（countries の name と同じ表記にする）。
+//   place   任意。撮影した場所や説明。
 // 写真は長辺1600px（縮小版は640px）程度にし、位置情報などのメタデータを消してから置くこと。
-//
-// 例:
-//   {
-//     country: "台湾",
-//     flag: "🇹🇼",
-//     folder: "taiwan",
-//     photos: [
-//       { file: "jiufen.jpg", place: "九份", year: 2025 },
-//     ],
-//   },
-window.TRAVEL = [
-  { country: "ニュージーランド", flag: "🇳🇿", folder: "new-zealand", photos: [] },
-  { country: "カナダ", flag: "🇨🇦", folder: "canada", photos: [] },
-  { country: "アメリカ", flag: "🇺🇸", folder: "usa", photos: [] },
-  { country: "台湾", flag: "🇹🇼", folder: "taiwan", photos: [
-    { file: "jiufen.jpg", place: "九份" },
-  ] },
-  { country: "イギリス", flag: "🇬🇧", folder: "uk", photos: [] },
-  { country: "フランス", flag: "🇫🇷", folder: "france", photos: [] },
-  { country: "イタリア", flag: "🇮🇹", folder: "italy", photos: [] },
-  { country: "韓国", flag: "🇰🇷", folder: "korea", photos: [
-    { file: "buchon-yukhoe.jpg", place: "부촌육회（プチョンユッケ）" },
-  ] },
-  { country: "ベルギー", flag: "🇧🇪", folder: "belgium", photos: [] },
-  { country: "タイ", flag: "🇹🇭", folder: "thailand", photos: [] },
-];
+window.TRAVEL = {
+  countries: [
+    { name: "ニュージーランド", flag: "🇳🇿" },
+    { name: "カナダ", flag: "🇨🇦" },
+    { name: "アメリカ", flag: "🇺🇸" },
+    { name: "台湾", flag: "🇹🇼" },
+    { name: "イギリス", flag: "🇬🇧" },
+    { name: "フランス", flag: "🇫🇷" },
+    { name: "イタリア", flag: "🇮🇹" },
+    { name: "韓国", flag: "🇰🇷" },
+    { name: "ベルギー", flag: "🇧🇪" },
+    { name: "タイ", flag: "🇹🇭" },
+  ],
+  photos: [
+    { file: "taiwan/jiufen.jpg", country: "台湾", place: "九份" },
+    { file: "korea/buchon-yukhoe.jpg", country: "韓国", place: "부촌육회（プチョンユッケ）" },
+    { file: "flight/aurora.jpg", place: "ヨーロッパへ向かう機内から見たオーロラ" },
+    { file: "france/paris.jpg", country: "フランス", place: "パリ" },
+    { file: "belgium/manneken-pis.jpg", country: "ベルギー", place: "小便小僧（ブリュッセル）" },
+    { file: "new-zealand/sheep.jpg", country: "ニュージーランド", place: "羊の親子" },
+  ],
+};
