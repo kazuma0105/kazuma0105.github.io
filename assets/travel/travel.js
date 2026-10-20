@@ -26,6 +26,7 @@ window.TRAVEL = {
     { file: "flight/aurora.jpg", place: "ヨーロッパへ向かう機内から見たオーロラ" },
     { file: "france/paris.jpg", country: "フランス", place: "パリ" },
     { file: "belgium/manneken-pis.jpg", country: "ベルギー", place: "小便小僧（ブリュッセル）" },
+    { file: "uk/harry-kane-mural.jpg", country: "イギリス", place: "ハリー・ケインの壁画" },
     { file: "new-zealand/sheep.jpg", country: "ニュージーランド", place: "羊の親子" },
   ],
 };
