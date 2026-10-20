@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旅行計画Webアプリ | Kazuma Ohgo</title>
+  <meta name="description" content="観光地カードへの「行きたい／パス」の反応から好みを推定し、旅行日数に合わせた予定表を自動生成するWebアプリ。開発目的、機能、設計、実装、試用結果。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="旅行計画Webアプリ | Kazuma Ohgo">
+  <meta property="og:description" content="観光地カードへの「行きたい／パス」の反応から好みを推定し、旅行プランを自動生成するWebアプリ。">
+  <meta property="og:url" content="https://kazuma0105.github.io/projects/travel-planner/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">Kazuma Ohgo</a>
+      <nav class="nav" aria-label="メイン">
+        <a href="/#about">About</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="project-hero">
+        <a class="crumb" href="/projects/">← Projects</a>
+        <p class="eyebrow">01 — Personal Development / Web App</p>
+        <div class="title-row"><h1>旅行計画Webアプリ</h1></div>
+        <p class="lead">観光地カードへの「行きたい／パス」の反応から好みを推定し、旅行日数に合わせた予定表を自動生成するWebアプリです。</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>個人開発（企画・設計・実装・試用）</dd></div>
+          <div><dt>Period</dt><dd>2026年6月〜（10月にUIを改修）</dd></div>
+          <div><dt>Status</dt><dd>ソースコードを GitHub で公開</dd></div>
+          <div><dt>Users</dt><dd>7名が試用</dd></div>
+        </dl>
+        <ul class="tags"><li>Python</li><li>Streamlit</li><li>pandas</li><li>OpenAI Embeddings</li><li>Structured Outputs</li></ul>
+
+        <figure class="figure">
+          <svg viewBox="0 0 320 200" role="img" aria-label="観光地カードを行きたい・パスで仕分け、好みに合う観光地で日ごとの予定表を作る流れの概念図">
+            <rect class="m-paper-faint" x="46" y="30" width="104" height="140" rx="10" transform="rotate(-9 98 100)"/>
+            <rect class="m-paper-faint" x="46" y="30" width="104" height="140" rx="10" transform="rotate(6 98 100)"/>
+            <rect class="m-paper" x="46" y="30" width="104" height="140" rx="10"/>
+            <rect class="m-soft" x="56" y="40" width="84" height="56" rx="6"/>
+            <polyline class="m-thin" points="60,88 80,66 94,80 106,70 136,92"/>
+            <line class="m-stroke" x1="56" y1="110" x2="124" y2="110"/>
+            <line class="m-thin" x1="56" y1="122" x2="108" y2="122"/>
+            <circle class="m-paper" cx="74" cy="148" r="11"/>
+            <path class="m-stroke" d="M70 144 L78 152 M78 144 L70 152"/>
+            <circle class="m-ink" cx="122" cy="148" r="11"/>
+            <path fill="var(--bg)" d="M122 153 C116 148.5 115.5 145 117.6 143.2 C119.3 141.8 121.2 142.6 122 144.2 C122.8 142.6 124.7 141.8 126.4 143.2 C128.5 145 128 148.5 122 153 Z"/>
+            <path class="m-stroke" d="M166 100 H192 M186 94 L192 100 L186 106"/>
+            <rect class="m-paper" x="204" y="34" width="92" height="132" rx="10"/>
+            <text class="m-text-ink" x="214" y="56">DAY 1</text>
+            <text class="m-text" x="214" y="74">AM</text><line class="m-stroke" x1="234" y1="71" x2="284" y2="71"/>
+            <text class="m-text" x="214" y="92">PM</text><line class="m-stroke" x1="234" y1="89" x2="274" y2="89"/>
+            <text class="m-text-ink" x="214" y="116">DAY 2</text>
+            <text class="m-text" x="214" y="134">AM</text><line class="m-stroke" x1="234" y1="131" x2="280" y2="131"/>
+            <text class="m-text" x="214" y="152">PM</text><line class="m-stroke" x1="234" y1="149" x2="268" y2="149"/>
+          </svg>
+          <figcaption>カードを仕分けると、好みに近い観光地で日ごとの予定表を作る（概念図）</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <div class="container doc">
+      <nav class="toc" aria-label="目次">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#tech-stack">Tech Stack</a></li>
+          <li><a href="#my-role">My Role</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#links">Links</a></li>
+        </ol>
+      </nav>
+
+      <div class="doc-body">
+        <section class="doc-section" id="overview">
+          <p class="section-label">Overview</p>
+          <h2>何を作ったか</h2>
+          <p>京都旅行を想定した旅行計画アプリです。行き先の条件をフォームに入力する代わりに、観光地のカードを1枚ずつ「行きたい」「パス」で仕分けるだけで好みを推定し、「1日目 午前／午後」のような予定表を自動で作ります。</p>
+          <p>少ない操作で、自分の好みに合った旅程のたたき台が手に入ることを目指しました。</p>
+        </section>
+
+        <section class="doc-section" id="problem">
+          <p class="section-label">Problem</p>
+          <h2>解決したかった課題</h2>
+          <p>旅行プランを考えるには、観光地を調べ、好みに合う候補を選び、日程に割り振る必要があり、手間がかかります。</p>
+          <p>また、「静かな場所が好き」「混雑は避けたい」といった好みを、最初から言葉で正確に入力するのは意外と難しいものです。具体的な候補を見て「行きたい／行きたくない」を答えるほうが、自分の好みを表しやすいと考えました。</p>
+        </section>
+
+        <section class="doc-section" id="solution">
+          <p class="section-label">Solution</p>
+          <h2>実装した機能</h2>
+          <ol class="points">
+            <li>
+              <h3><span class="n">01</span>2択カードによる嗜好入力</h3>
+              <p>最初に5枚の観光地カードを提示します。タグ・エリア・混雑度・おすすめ時間帯がなるべく散らばるように選ぶことで、少ない回答でも好みの傾向がつかめるようにしました。キーボードの ← / → でも回答できます。</p>
+            </li>
+            <li>
+              <h3><span class="n">02</span>好みに近い観光地の選出</h3>
+              <p>観光地の説明文を OpenAI の Embeddings でベクトル化し、「行きたい」と答えたカードの平均ベクトルから「パス」の平均を重み付きで差し引いて好みベクトルを作ります。未評価の観光地をこのベクトルとのコサイン類似度で並べ、旅行日数 × 2件を選びます。</p>
+            </li>
+            <li>
+              <h3><span class="n">03</span>予定表の自動生成</h3>
+              <p>選んだ観光地を LLM に渡し、Structured Outputs（JSON Schema）で日ごとの午前／午後の割り当てと過ごし方のメモを生成します。おすすめ時間帯・滞在時間・混雑度を考慮するよう指示し、候補にない観光地が混ざらないよう、返ってきた結果も候補と照合しています。</p>
+            </li>
+            <li>
+              <h3><span class="n">04</span>APIキーがなくても動く設計</h3>
+              <p>APIキーがない場合や呼び出しに失敗した場合は、タグ・エリアの一致度によるローカル推薦と、おすすめ時間帯をもとにした仮の予定表に自動で切り替えます。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="doc-section" id="architecture">
+          <p class="section-label">Architecture</p>
+          <h2>処理の流れ</h2>
+          <ol class="flow">
+            <li>
+              <strong>観光地データの読み込み</strong>
+              <p>CSV（京都の観光地27件：エリア・説明・タグ・滞在時間・混雑度・最寄駅・おすすめ時間帯）からカードを作成</p>
+            </li>
+            <li>
+              <strong>旅行日数の設定と初期カードの選出</strong>
+              <p>特徴の違いが大きくなるように5枚を選ぶ</p>
+            </li>
+            <li>
+              <strong>「行きたい／パス」で評価</strong>
+              <p>評価結果をセッションに保持</p>
+            </li>
+            <li>
+              <strong>好みの推定と観光地の選出</strong>
+              <div class="alt">
+                <div><b>API KEY あり</b>Embeddings の好みベクトルとのコサイン類似度で順位付け</div>
+                <div><b>なし・失敗時</b>タグ・エリアの一致度によるローカルスコア</div>
+              </div>
+            </li>
+            <li>
+              <strong>予定表の生成</strong>
+              <div class="alt">
+                <div><b>API KEY あり</b>LLM + Structured Outputs で午前／午後に割り当て、結果を候補と照合</div>
+                <div><b>なし・失敗時</b>おすすめ時間帯をもとにルールで割り当て</div>
+              </div>
+            </li>
+            <li>
+              <strong>予定表の表示</strong>
+              <p>日ごとの観光地・開始時刻・過ごし方のメモ・選んだ理由を表示</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="doc-section" id="tech-stack">
+          <p class="section-label">Tech Stack</p>
+          <h2>使用技術</h2>
+          <ul class="stack">
+            <li><b>Python</b><span>アプリ全体</span></li>
+            <li><b>Streamlit</b><span>UI。独自CSSで和モダンのテーマに調整</span></li>
+            <li><b>pandas</b><span>観光地データの読み込みと加工</span></li>
+            <li><b>OpenAI API</b><span>text-embedding-3-small（好みの推定）、gpt-4o-mini（予定表の生成、Structured Outputs）</span></li>
+            <li><b>python-dotenv</b><span>APIキーなどの設定の読み込み</span></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="my-role">
+          <p class="section-label">My Role</p>
+          <h2>担当範囲</h2>
+          <p>個人開発として、企画から、推薦ロジックと LLM 連携の設計・実装、UI、試用の依頼と振り返りまでを1人で担当しました。</p>
+        </section>
+
+        <section class="doc-section" id="challenges">
+          <p class="section-label">Challenges</p>
+          <h2>難しかった点と工夫</h2>
+          <h3>少ない回答で好みをつかむ</h3>
+          <p>評価してもらえるカードは数枚です。似たカードばかり出すと好みの手がかりが偏るため、特徴の違いが大きくなるように初期カードを選ぶ仕組みにしました。</p>
+          <h3>LLM の出力を確実に予定表として扱う</h3>
+          <p>自由な文章で返させると形式が崩れたり、候補にない観光地が混ざったりします。JSON Schema で出力形式を固定し、観光地は番号で指定させたうえで、日数の不足・重複・範囲外の番号を検出するようにしました。API が使えない場合のフォールバックも用意しています。</p>
+          <h3>「作れること」と「使い続けてもらえること」の違い</h3>
+          <p>アイデアを動くものにすることと、実際のユーザーに価値を届け、継続して使ってもらうことの間には大きな差がありました。</p>
+        </section>
+
+        <section class="doc-section" id="results">
+          <p class="section-label">Results</p>
+          <h2>試用結果と今後</h2>
+          <p>7名に試用してもらい、アイデアを形にすることと、実際のユーザーに価値を届けて継続的に利用してもらうことの難しさを学びました。</p>
+          <h3>今後の改善案</h3>
+          <ul>
+            <li>スワイプ操作に近いフロントエンドUIへの拡張</li>
+            <li>地図APIを使った移動時間の計算と、日ごとのルートの最適化</li>
+            <li>画像付きカードへの変更</li>
+            <li>天気や混雑情報を考慮した推薦</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="media">
+          <p class="section-label">Media</p>
+          <h2>画面</h2>
+          <div class="placeholder">
+            <span class="mono-label">Screenshots — coming soon</span>
+            <span>カード評価画面・予定表画面のスクリーンショットと、短いデモ動画を掲載予定です。</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="links">
+          <p class="section-label">Links</p>
+          <h2>リンク</h2>
+          <ul class="link-list">
+            <li><span class="k">GitHub</span><a href="https://github.com/kazuma0105/kyoto-travel-rag" target="_blank" rel="noopener">kazuma0105/kyoto-travel-rag ↗</a></li>
+            <li><span class="k">Demo</span><span class="pending">公開デモはありません（ローカルで実行。手順は README に記載）</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="more-projects">
+      <div class="container">
+        <h2 class="subhead">Other Projects</h2>
+        <div class="more-grid">
+          <a href="/projects/hrtf-rtf/">
+            <p class="card-meta"><span>02</span><span>Research / Machine Learning</span></p>
+            <strong>HRTF・RTF同時推定 →</strong>
+          </a>
+          <a href="/projects/location-radio/">
+            <p class="card-meta"><span>03</span><span>Personal Development / iOS</span></p>
+            <strong>Location Radio →</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Kazuma Ohgo</span>
+      <a href="https://github.com/kazuma0105" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

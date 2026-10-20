@@ -1,82 +1,317 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ポートフォリオ | 大庫一真</title>
-    <style>
-        /* ここはデザイン（CSS）の設定です */
-        body {
-            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-            padding: 40px 0;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-        }
-        h1 { color: #2c3e50; margin-bottom: 5px; }
-        section { margin-bottom: 40px; }
-        h2 { 
-            border-bottom: 2px solid #3498db; 
-            padding-bottom: 8px; 
-            color: #2980b9; 
-        }
-        .project { 
-            background: #fff; 
-            padding: 20px; 
-            border: 1px solid #ddd;
-            border-radius: 8px; 
-            margin-bottom: 20px; 
-        }
-        a { color: #3498db; text-decoration: none; font-weight: bold; }
-        a:hover { text-decoration: underline; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kazuma Ohgo | Portfolio</title>
+  <meta name="description" content="大庫一真（Kazuma Ohgo）のポートフォリオ。京都大学大学院で音響・機械学習の研究に取り組みながら、Web・モバイルアプリの個人開発を行っています。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kazuma Ohgo | Portfolio">
+  <meta property="og:description" content="研究で深く考え、開発で形にする。音響・機械学習の研究と、Web・モバイルアプリの個人開発。">
+  <meta property="og:url" content="https://kazuma0105.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a class="skip" href="#main">本文へスキップ</a>
 
-    <header>
-        <h1>大庫一真</h1>
-    </header>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">Kazuma Ohgo</a>
+      <nav class="nav" aria-label="メイン">
+        <a href="/#about">About</a>
+        <a href="/projects/">Projects</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>〇〇大学〇〇学部の〇〇と申します。<br>
-        現在は〇〇について学んでおり、特に〇〇の分野に興味を持っています。<br>
-        私の強みは〇〇で、学生時代は〇〇に打ち込みました。</p>
-    </section>
-
-    <section id="education">
-        <h2>Education</h2>
-        <ul>
-            <li>2022年 4月：京都大学 工学部 電気電子工学科 入学</li>
-            <li>2026年 3月：京都大学 工学部 電気電子工学科 卒業</li>
-            <li>2026年 4月：京都大学大学院 工学研究科 電気電子デジタル理工専攻 修士課程 入学</li>
-            <li>2028年 3月：同 修士課程 修了見込み</li></ul></section>
-
-    <section id="works">
-        <h2>Works</h2>
-        <div class="project">
-            <h3>[株価予測システム]</h3>
-            <p><strong>概要：</strong>ここに作品の簡単な説明を書きます。</p>
-            <p><strong>工夫した点：</strong>どのような課題があり、どう解決したかなど、アピールポイントを記載します。</p>
-            <p><a href="[作品のURLがあればここに貼る]" target="_blank">🔗 作品を見る</a></p>
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">AI Researcher / Software Developer</p>
+        <h1>研究で深く考え、<br>開発で形にする。</h1>
+        <div class="hero-text">
+          <p class="lead">京都大学大学院で音響・機械学習の研究に取り組みながら、Web・モバイルアプリの個人開発を行っています。</p>
+          <p class="lead">物理モデルと統計的手法を組み合わせた研究から、生成AIを活用したアプリ開発まで、幅広い技術に興味を持ち、アイデアを実際に形にすることを大切にしています。</p>
         </div>
+        <p class="hero-id"><span>大庫 一真</span><span>京都大学大学院 工学研究科 修士1年</span></p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#work">View Projects <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/kazuma0105" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
 
-    <section id="contact">
-        <h2>Contact & Links</h2>
-        <ul>
-            <li><a href="https://github.com/[あなたのユーザー名]" target="_blank">GitHub</a></li>
-            <li><a href="[QiitaやZenn、ブログなどがあれば]" target="_blank">ブログ/技術記事</a></li>
+    <section aria-label="強み">
+      <div class="container">
+        <div class="strengths">
+          <div class="strength">
+            <span class="num">01</span>
+            <h2>研究力</h2>
+            <p>音響の物理モデルと統計的手法を組み合わせた研究で、査読付き国際会議 APSIPA ASC 2026 に論文が採択されました。</p>
+          </div>
+          <div class="strength">
+            <span class="num">02</span>
+            <h2>開発力</h2>
+            <p>旅行計画Webアプリや Location Radio など、アイデアを企画から実装・検証まで自分の手で形にしています。</p>
+          </div>
+          <div class="strength">
+            <span class="num">03</span>
+            <h2>課題解決力</h2>
+            <p>必要な知識は自ら学び、専門分野の異なる研究者とも連携しながら課題を前に進めます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Featured Work</p>
+            <h2 class="section-title">代表的なプロジェクト</h2>
+          </div>
+          <a class="text-link" href="/projects/">プロジェクト一覧 →</a>
+        </div>
+
+        <div class="cards">
+          <a class="card" href="/projects/travel-planner/">
+            <div class="card-visual">
+              <svg viewBox="0 0 320 200" aria-hidden="true">
+                <rect class="m-paper-faint" x="46" y="30" width="104" height="140" rx="10" transform="rotate(-9 98 100)"/>
+                <rect class="m-paper-faint" x="46" y="30" width="104" height="140" rx="10" transform="rotate(6 98 100)"/>
+                <rect class="m-paper" x="46" y="30" width="104" height="140" rx="10"/>
+                <rect class="m-soft" x="56" y="40" width="84" height="56" rx="6"/>
+                <polyline class="m-thin" points="60,88 80,66 94,80 106,70 136,92"/>
+                <line class="m-stroke" x1="56" y1="110" x2="124" y2="110"/>
+                <line class="m-thin" x1="56" y1="122" x2="108" y2="122"/>
+                <circle class="m-paper" cx="74" cy="148" r="11"/>
+                <path class="m-stroke" d="M70 144 L78 152 M78 144 L70 152"/>
+                <circle class="m-ink" cx="122" cy="148" r="11"/>
+                <path fill="var(--bg)" d="M122 153 C116 148.5 115.5 145 117.6 143.2 C119.3 141.8 121.2 142.6 122 144.2 C122.8 142.6 124.7 141.8 126.4 143.2 C128.5 145 128 148.5 122 153 Z"/>
+                <path class="m-stroke" d="M166 100 H192 M186 94 L192 100 L186 106"/>
+                <rect class="m-paper" x="204" y="34" width="92" height="132" rx="10"/>
+                <text class="m-text-ink" x="214" y="56">DAY 1</text>
+                <text class="m-text" x="214" y="74">AM</text><line class="m-stroke" x1="234" y1="71" x2="284" y2="71"/>
+                <text class="m-text" x="214" y="92">PM</text><line class="m-stroke" x1="234" y1="89" x2="274" y2="89"/>
+                <text class="m-text-ink" x="214" y="116">DAY 2</text>
+                <text class="m-text" x="214" y="134">AM</text><line class="m-stroke" x1="234" y1="131" x2="280" y2="131"/>
+                <text class="m-text" x="214" y="152">PM</text><line class="m-stroke" x1="234" y1="149" x2="268" y2="149"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <p class="card-meta"><span>01</span><span>Personal Development / Web App</span></p>
+              <h3>旅行計画Webアプリ</h3>
+              <p>観光地カードへの「行きたい／パス」の反応から好みを推定し、旅行プランを自動生成するアプリ。</p>
+              <ul class="tags"><li>Python</li><li>Streamlit</li><li>OpenAI API</li></ul>
+              <span class="more">詳細を見る →</span>
+            </div>
+          </a>
+
+          <a class="card" href="/projects/hrtf-rtf/">
+            <div class="card-visual">
+              <svg viewBox="0 0 320 200" aria-hidden="true">
+                <rect class="m-stroke" x="120" y="26" width="176" height="148"/>
+                <text class="m-text" x="128" y="42">WALLS α</text>
+                <circle class="m-ghost" cx="66" cy="74" r="8"/>
+                <text class="m-text" x="66" y="98" text-anchor="middle">IMAGE</text>
+                <line class="m-dash" x1="74.1" y1="76.7" x2="120" y2="92"/>
+                <circle class="m-ink" cx="170" cy="74" r="8"/>
+                <text class="m-text" x="170" y="62" text-anchor="middle">SOURCE</text>
+                <path class="m-stroke" d="M177.2 79.4 L240 127 M232 126 L240 127 L236.8 119.6"/>
+                <path class="m-stroke" d="M161.5 77 L120 92 L237.8 131.3 M229.9 132.9 L237.8 131.3 L232.5 125.3"/>
+                <circle class="m-ink" cx="120" cy="92" r="2.5"/>
+                <circle class="m-paper" cx="252" cy="136" r="13"/>
+                <ellipse class="m-ink" cx="238.5" cy="136" rx="2.5" ry="5"/>
+                <ellipse class="m-ink" cx="265.5" cy="136" rx="2.5" ry="5"/>
+                <text class="m-text" x="252" y="164" text-anchor="middle">LISTENER</text>
+                <text class="m-text-ink" x="262" y="113">HRTF</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <p class="card-meta"><span>02</span><span>Research / Machine Learning</span></p>
+              <h3>HRTF・RTF同時推定</h3>
+              <p>音響物理モデルと統計的推定を融合し、部屋で録音した音から頭部と室内の音響特性を同時に推定する研究。APSIPA ASC 2026 採択。</p>
+              <ul class="tags"><li>音響信号処理</li><li>統計モデル</li><li>微分可能シミュレーション</li></ul>
+              <span class="more">詳細を見る →</span>
+            </div>
+          </a>
+
+          <a class="card" href="/projects/location-radio/">
+            <div class="card-visual">
+              <svg viewBox="0 0 320 200" aria-hidden="true">
+                <rect class="m-ink" x="134" y="16" width="52" height="16" rx="8"/>
+                <text class="m-text-inv" x="160" y="27.5" text-anchor="middle">ON AIR</text>
+                <path class="m-paper" d="M160 152 C160 152 130 116 130 90 A30 30 0 0 1 190 90 C190 116 160 152 160 152 Z"/>
+                <circle class="m-stroke" cx="160" cy="90" r="10"/>
+                <path class="m-stroke" d="M114 66 Q100 90 114 114 M206 66 Q220 90 206 114"/>
+                <path class="m-thin" d="M96 54 Q76 90 96 126 M224 54 Q244 90 224 126"/>
+                <path class="m-stroke" d="M124 174 V178 M132 171 V181 M140 168 V184 M148 172 V180 M156 166 V186 M164 170 V182 M172 167 V185 M180 173 V179 M188 170 V182 M196 174 V178"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <p class="card-meta"><span>03</span><span>Personal Development / iOS</span></p>
+              <h3>Location Radio</h3>
+              <p>現在地と興味に合わせてAIが話題を作り、ラジオのように読み上げ続けるiOSアプリ。App Store 審査対応中。</p>
+              <ul class="tags"><li>Flutter</li><li>OpenAI API</li><li>音声合成</li></ul>
+              <span class="more">詳細を見る →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">About Me</p>
+            <h2 class="section-title">自己紹介</h2>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="about-name">大庫 一真<span>Kazuma Ohgo</span></p>
+            <p>京都大学大学院 工学研究科 修士1年。</p>
+            <p>学部では電気電子工学を学び、大学院では音響・機械学習の研究に取り組んでいます。</p>
+            <p>専門分野の異なる研究者との協力を通じて研究を進める一方、個人開発では自ら課題を見つけ、企画・実装・検証まで取り組んでいます。</p>
+            <p>研究で培った論理的な問題解決力と、個人開発で培った実装力を活かし、新しい価値を生み出せるエンジニアを目指しています。</p>
+            <h3 class="subhead">Interests</h3>
+            <ul class="tags tags-lg">
+              <li>音響信号処理・空間音響</li>
+              <li>物理モデル × 機械学習</li>
+              <li>統計的モデリング</li>
+              <li>生成AIを活用したアプリ開発</li>
+              <li>モバイルアプリ開発</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="subhead">Education</h3>
+            <ol class="timeline">
+              <li><time datetime="2022-04">2022.04</time>京都大学 工学部 電気電子工学科 入学</li>
+              <li><time datetime="2026-03">2026.03</time>京都大学 工学部 電気電子工学科 卒業</li>
+              <li><time datetime="2026-04">2026.04</time>京都大学大学院 工学研究科 電気電子デジタル理工専攻 修士課程 入学</li>
+              <li class="future"><time datetime="2028-03">2028.03</time>同 修士課程 修了見込み</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Technical Skills</p>
+            <h2 class="section-title">技術スタック</h2>
+          </div>
+        </div>
+        <div class="skill-table">
+          <div class="skill-row">
+            <h3>Programming</h3>
+            <ul class="skill-items">
+              <li>Python<small>研究・Webアプリ</small></li>
+              <li>Dart<small>Location Radio</small></li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3>Machine Learning</h3>
+            <ul class="skill-items"><li>PyTorch</li></ul>
+          </div>
+          <div class="skill-row">
+            <h3>Scientific Computing</h3>
+            <ul class="skill-items"><li>NumPy</li><li>SciPy</li></ul>
+          </div>
+          <div class="skill-row">
+            <h3>App Development</h3>
+            <ul class="skill-items">
+              <li>Flutter<small>iOS / Android</small></li>
+              <li>Streamlit</li>
+              <li>pandas</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3>Generative AI / API</h3>
+            <ul class="skill-items">
+              <li>OpenAI API<small>Responses API・Embeddings・Structured Outputs</small></li>
+              <li>Google Cloud Text-to-Speech</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3>Research Areas</h3>
+            <ul class="skill-items">
+              <li>Machine Learning</li>
+              <li>Statistical Modeling</li>
+              <li>Audio Signal Processing</li>
+              <li>Acoustic Simulation</li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3>Tools</h3>
+            <ul class="skill-items"><li>Git / GitHub</li></ul>
+          </div>
+        </div>
+        <p class="note">研究・個人開発で実際に使用した技術を掲載しています。</p>
+      </div>
+    </section>
+
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Achievements</p>
+            <h2 class="section-title">実績</h2>
+          </div>
+        </div>
+        <ol class="achievements">
+          <li>
+            <time>2026</time>
+            <div>
+              <strong>APSIPA ASC 2026 論文採択<span class="badge">Accepted</span></strong>
+              <p>査読付き国際会議に、第一著者として <a href="/projects/hrtf-rtf/">HRTF・RTFの同時推定</a> に関する論文が採択されました。</p>
+              <p class="paper-title">Joint Estimation of Head-Related and Room Transfer Functions Based on Differentiable Image Source Method</p>
+            </div>
+          </li>
+          <li>
+            <time>2026.10</time>
+            <div>
+              <strong>Location Radio の App Store 審査対応</strong>
+              <p>位置情報と音声を活用したiOSアプリを開発し、App Store での公開に向けて審査に対応しています。</p>
+            </div>
+          </li>
+          <li>
+            <time>2026</time>
+            <div>
+              <strong>旅行計画Webアプリの開発と試用</strong>
+              <p>7名に試用してもらい、継続して使ってもらうための課題と改善点を得ました。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <p class="section-label">Contact</p>
+        <h2 class="contact-title">研究・開発に関する<wbr>ご連絡を<wbr>お待ちしています。</h2>
+        <ul class="contact-links">
+          <li><a href="https://github.com/kazuma0105" target="_blank" rel="noopener"><span><span class="k">GitHub</span>github.com/kazuma0105</span><span aria-hidden="true">↗</span></a></li>
+          <!-- Email: 公開用メールアドレスが決まったらここに追加する -->
         </ul>
+      </div>
     </section>
+  </main>
 
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Kazuma Ohgo</span>
+      <a href="https://github.com/kazuma0105" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </footer>
 </body>
 </html>

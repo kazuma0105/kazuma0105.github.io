@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Location Radio | Kazuma Ohgo</title>
+  <meta name="description" content="現在地と選んだ興味から、AIがその土地の話題を作り、ラジオのように読み上げ続けるiOSアプリ。アプリ概要、機能、技術構成、開発工程。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Location Radio | Kazuma Ohgo">
+  <meta property="og:description" content="現在地と興味に合わせてAIが話題を作り、ラジオのように読み上げ続けるiOSアプリ。">
+  <meta property="og:url" content="https://kazuma0105.github.io/projects/location-radio/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">Kazuma Ohgo</a>
+      <nav class="nav" aria-label="メイン">
+        <a href="/#about">About</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="project-hero">
+        <a class="crumb" href="/projects/">← Projects</a>
+        <p class="eyebrow">03 — Personal Development / iOS</p>
+        <div class="title-row">
+          <img class="app-icon" src="/assets/img/location-radio-icon.jpg" width="72" height="72" alt="Location Radio のアプリアイコン">
+          <h1>Location Radio</h1>
+        </div>
+        <p class="lead">現在地と選んだ興味から、AIがその土地の話題を作り、ラジオのように読み上げ続けるiOSアプリです。</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>企画・設計・実装・実機テスト・審査対応</dd></div>
+          <div><dt>Period</dt><dd>2026年10月〜</dd></div>
+          <div><dt>Status</dt><dd>App Store 審査対応中（2026年10月時点）</dd></div>
+          <div><dt>Team</dt><dd>2名（配信手続きと中継サーバーは共同開発者）</dd></div>
+        </dl>
+        <ul class="tags"><li>Flutter</li><li>Dart</li><li>OpenAI API</li><li>音声合成</li><li>位置情報</li><li>バックグラウンド再生</li></ul>
+
+        <figure class="figure">
+          <svg viewBox="0 0 320 200" role="img" aria-label="位置を示すピンから電波が広がり、音声が流れるイメージの概念図">
+            <rect class="m-ink" x="134" y="16" width="52" height="16" rx="8"/>
+            <text class="m-text-inv" x="160" y="27.5" text-anchor="middle">ON AIR</text>
+            <path class="m-paper" d="M160 152 C160 152 130 116 130 90 A30 30 0 0 1 190 90 C190 116 160 152 160 152 Z"/>
+            <circle class="m-stroke" cx="160" cy="90" r="10"/>
+            <path class="m-stroke" d="M114 66 Q100 90 114 114 M206 66 Q220 90 206 114"/>
+            <path class="m-thin" d="M96 54 Q76 90 96 126 M224 54 Q244 90 224 126"/>
+            <path class="m-stroke" d="M124 174 V178 M132 171 V181 M140 168 V184 M148 172 V180 M156 166 V186 M164 170 V182 M172 167 V185 M180 173 V179 M188 170 V182 M196 174 V178"/>
+          </svg>
+          <figcaption>いる場所に合わせて、その土地の話が流れ続ける（概念図）</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <div class="container doc">
+      <nav class="toc" aria-label="目次">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#tech-stack">Tech Stack</a></li>
+          <li><a href="#my-role">My Role</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#links">Links</a></li>
+        </ol>
+      </nav>
+
+      <div class="doc-body">
+        <section class="doc-section" id="overview">
+          <p class="section-label">Overview</p>
+          <h2>どんなアプリか</h2>
+          <p>Location Radio は、画面を見ずに「いま自分がいる場所」の歴史・食文化・観光・雑学を聴けるアプリです。</p>
+          <p>現在地の地名と、選んだ興味（歴史・グルメ・観光・雑学）をもとにAIが話題の台本を作り、落ち着いたラジオ番組のように次々と読み上げます。移動すれば、次の話題は新しい場所のものに切り替わります。アカウント登録は不要です。</p>
+        </section>
+
+        <section class="doc-section" id="problem">
+          <p class="section-label">Problem</p>
+          <h2>解決したかった課題</h2>
+          <p>土地のことを知るには、ガイドブックを読んだり検索したりと、画面を見る必要があります。歩きながら、あるいは電車での移動中にそれをするのは難しく、窓の外を流れていく街のことは知らないまま通り過ぎてしまいます。</p>
+          <p>目と手を使わずに、いる場所の話を自然に聴ける体験を作りたいと考えました。</p>
+        </section>
+
+        <section class="doc-section" id="solution">
+          <p class="section-label">Solution</p>
+          <h2>主な機能</h2>
+          <ol class="points">
+            <li>
+              <h3><span class="n">01</span>場所を選ばなくていい</h3>
+              <p>現在地を自動で取得し、逆ジオコーディングで「都道府県・市区町村・地域」の階層的な地名に変換します。ユーザーが場所を選んだり入力したりする必要はありません。</p>
+            </li>
+            <li>
+              <h3><span class="n">02</span>興味に合わせた話題をAIが生成</h3>
+              <p>OpenAI の Responses API と Structured Outputs で、タイトル・ジャンル・対象範囲・台本・想定時間を持つ話題を生成します。身近な範囲で話題が少なければ、区・市・都道府県へと範囲を広げます。同じセッションで同じ話題は繰り返しません。</p>
+            </li>
+            <li>
+              <h3><span class="n">03</span>途切れない再生</h3>
+              <p>話題を再生している間に、次の話題を先に生成しておきます。話題が終わると位置を取り直し、以降の生成に反映します。移動しても、すでに用意した次の話題は無駄にしません。</p>
+            </li>
+            <li>
+              <h3><span class="n">04</span>聴きやすい音声</h3>
+              <p>端末の読み上げに加え、Google Cloud Text-to-Speech と OpenAI の音声合成に対応しました。台本を約250文字ずつに分けて合成し、次の部分を先に合成しておくことで待ち時間を短くしています。</p>
+            </li>
+            <li>
+              <h3><span class="n">05</span>画面を閉じても続く</h3>
+              <p>画面ロック中や他のアプリを使っている間も、再生と位置の更新を続けます。位置情報の許可は「アプリの使用中のみ」で、「常に許可」は求めません。</p>
+            </li>
+            <li>
+              <h3><span class="n">06</span>シンプルな操作</h3>
+              <p>一時停止・次の話題へ・高評価／低評価。評価は端末内に記録するだけで、外部には送りません。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="doc-section" id="architecture">
+          <p class="section-label">Architecture</p>
+          <h2>技術構成</h2>
+          <h3>再生の流れ</h3>
+          <ol class="flow">
+            <li>
+              <strong>ラジオ開始・現在地の取得</strong>
+              <p>端末の位置情報から現在地を取得</p>
+            </li>
+            <li>
+              <strong>地名の階層化</strong>
+              <p>逆ジオコーディングで都道府県〜周辺の地名に変換。座標はこの層の外に出さない</p>
+            </li>
+            <li>
+              <strong>話題の生成</strong>
+              <p>地名・選んだ興味・このセッションで既に話した話題をもとに生成</p>
+              <div class="alt">
+                <div><b>本番</b>OpenAI Responses API + Structured Outputs</div>
+                <div><b>APIキーなし・テスト</b>モックの話題生成器</div>
+              </div>
+            </li>
+            <li>
+              <strong>音声合成・再生</strong>
+              <p>再生している間に、次の話題を先に生成しておく</p>
+              <div class="alt">
+                <div><b>クラウド</b>Google Cloud TTS / OpenAI の音声合成</div>
+                <div><b>端末</b>OS の読み上げ機能</div>
+              </div>
+            </li>
+            <li class="loop">
+              <strong>話題の終了 → 位置を取り直して次へ</strong>
+              <p>用意済みの次の話題をすぐに再生し、新しい位置はその次以降の生成に反映（3 に戻る）</p>
+            </li>
+          </ol>
+
+          <h3>レイヤー構成</h3>
+          <ul class="layers">
+            <li><b>Presentation</b><span>画面と UI の状態（開始画面・再生画面・音声設定）</span></li>
+            <li><b>Application</b><span>ラジオエンジン（<code>RadioController</code>）：開始・先読み生成・再生・スキップ・停止</span></li>
+            <li><b>Domain</b><span>エンティティとインターフェース（<code>LocationService</code>・<code>GeocodingService</code>・<code>RadioContentGenerator</code>・<code>SpeechPlayer</code> など）</span></li>
+            <li><b>Data</b><span>位置情報・逆ジオコーディング・OpenAI・音声合成・端末内保存の実装</span></li>
+          </ul>
+          <p class="muted">外部サービスはすべてインターフェースの裏に置いているため、APIキーがなくてもモックの話題生成器と端末の読み上げで全機能が動き、自動テストでは外部 API を一切呼びません。</p>
+
+          <h3>ラジオエンジン</h3>
+          <p>状態を「待機・位置取得中・生成中・再生中・一時停止・次の話題待ち・エラー」などの明示的な状態（sealed class）で一元管理しています。生成・再生・位置更新が並行して進むため、非同期処理の結果が届くたびに自分のセッションがまだ有効かを確かめて古い結果を捨て、同時に走る生成は1つまで、先に用意する話題も1つまでに制限しています。生成に失敗した場合は、回数を区切り、待ち時間を倍にしながら再試行します。</p>
+
+          <h3>プライバシーと APIキー</h3>
+          <p>LLM に送るのは地名・興味・既に話した話題のタイトルだけで、座標は送りません（<code>store: false</code>）。リリース版のアプリには APIキーを含めず、キーを保持する中継サーバー（Cloudflare Workers、共同開発者が構築）を経由して呼び出します。</p>
+        </section>
+
+        <section class="doc-section" id="tech-stack">
+          <p class="section-label">Tech Stack</p>
+          <h2>使用技術</h2>
+          <ul class="stack">
+            <li><b>Flutter / Dart</b><span>iOS・Android 共通のアプリ本体</span></li>
+            <li><b>geolocator・geocoding</b><span>位置情報の取得と逆ジオコーディング</span></li>
+            <li><b>OpenAI Responses API</b><span>話題の生成（Structured Outputs）</span></li>
+            <li><b>Google Cloud TTS・OpenAI TTS・flutter_tts</b><span>音声合成（クラウド／端末）</span></li>
+            <li><b>just_audio・audio_session</b><span>音声の再生とオーディオセッションの管理</span></li>
+            <li><b>flutter_foreground_task</b><span>バックグラウンドでの動作継続</span></li>
+            <li><b>shared_preferences</b><span>設定・評価の端末内保存</span></li>
+            <li><b>flutter_test</b><span>ユニットテスト・ウィジェットテスト</span></li>
+            <li><b>Cloudflare Workers</b><span>APIキーを保持する中継サーバー（共同開発者が担当）</span></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="my-role">
+          <p class="section-label">My Role</p>
+          <h2>担当範囲</h2>
+          <p>企画（要件の整理）から、アプリ全体の設計と実装（ラジオエンジン、位置情報、音声再生、プロンプト設計、画面）、実機でのテスト、App Review の指摘に対する修正と回答の作成までを担当しました。</p>
+          <p>App Store への配信手続き（開発者アカウント・ビルドのアップロード）と、APIキーを保持する中継サーバーの構築・運用は共同開発者が担当しています。</p>
+        </section>
+
+        <section class="doc-section" id="challenges">
+          <p class="section-label">Challenges</p>
+          <h2>難しかった点と工夫</h2>
+          <h3>並行して動く処理の競合</h3>
+          <p>「再生」「次の話題の生成」「位置の更新」が同時に進むため、生成の二重実行、停止後に古い結果が届いて再生が始まる、音声が重なるといった不具合が起きやすい構造です。状態を1つのコントローラに集約し、セッションが有効かを確かめてから結果を使う設計にしたうえで、タイミングに依存するケースを自動テストで確認しています。</p>
+          <h3>APIキーを安全に扱う</h3>
+          <p>モバイルアプリに APIキーを埋め込むと、取り出されるおそれがあります。開発時は Git 管理外のローカル設定から読み込み、リリース版はキーを持たない構成にして中継サーバー経由で呼び出すようにしました。</p>
+          <h3>App Store の審査への対応</h3>
+          <p>位置情報の許可を求める流れ、バックグラウンド動作の必要性、外部の AI サービスに送るデータの説明などについて審査で指摘を受け、アプリの修正と説明資料の作成で対応しました。</p>
+          <h3>音声の待ち時間</h3>
+          <p>長い台本を一度に合成すると、再生が始まるまで待たされます。約250文字ずつに分けて合成し、次の部分と次の話題の冒頭を先に合成しておくようにしました。</p>
+        </section>
+
+        <section class="doc-section" id="results">
+          <p class="section-label">Results</p>
+          <h2>現在の状況</h2>
+          <ul>
+            <li>2026年10月時点で、App Store での公開に向けて審査に対応しています（未公開）。</li>
+            <li>ラジオエンジン・音声・位置情報・画面などに対する170件以上の自動テスト（ユニット・ウィジェット）を整備し、すべて通過しています。</li>
+            <li>ユーザーからの反応は、公開後に追記します。</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="media">
+          <p class="section-label">Media</p>
+          <h2>画面</h2>
+          <div class="placeholder">
+            <span class="mono-label">Screenshots — coming soon</span>
+            <span>iPhone の画面キャプチャとデモ動画を掲載予定です。</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="links">
+          <p class="section-label">Links</p>
+          <h2>リンク</h2>
+          <ul class="link-list">
+            <li><span class="k">App Store</span><span class="pending">公開後に掲載予定</span></li>
+            <li><span class="k">GitHub</span><span class="pending">非公開リポジトリ</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="more-projects">
+      <div class="container">
+        <h2 class="subhead">Other Projects</h2>
+        <div class="more-grid">
+          <a href="/projects/travel-planner/">
+            <p class="card-meta"><span>01</span><span>Personal Development / Web App</span></p>
+            <strong>旅行計画Webアプリ →</strong>
+          </a>
+          <a href="/projects/hrtf-rtf/">
+            <p class="card-meta"><span>02</span><span>Research / Machine Learning</span></p>
+            <strong>HRTF・RTF同時推定 →</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Kazuma Ohgo</span>
+      <a href="https://github.com/kazuma0105" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

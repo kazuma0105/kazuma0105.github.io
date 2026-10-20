@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HRTF・RTFの同時推定 | Kazuma Ohgo</title>
+  <meta name="description" content="普通の部屋で録音した音から、頭部伝達関数（HRTF）と室内伝達関数（RTF）を同時に推定する研究。APSIPA ASC 2026 採択。研究背景、課題、提案手法、実験結果。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="HRTF・RTFの同時推定 | Kazuma Ohgo">
+  <meta property="og:description" content="音響の物理モデルと統計的推定を組み合わせ、部屋で録音した音からHRTFとRTFを同時に推定する研究。APSIPA ASC 2026 採択。">
+  <meta property="og:url" content="https://kazuma0105.github.io/projects/hrtf-rtf/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">Kazuma Ohgo</a>
+      <nav class="nav" aria-label="メイン">
+        <a href="/#about">About</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="project-hero">
+        <a class="crumb" href="/projects/">← Projects</a>
+        <p class="eyebrow">02 — Research / Machine Learning</p>
+        <div class="title-row"><h1>HRTF・RTFの同時推定</h1></div>
+        <p class="en-title">Joint Estimation of Head-Related and Room Transfer Functions Based on Differentiable Image Source Method</p>
+        <p class="lead">普通の部屋で録音した音から、頭や耳による音の変化（HRTF）と、部屋の反射・残響による音の変化（RTF）を同時に推定する研究です。</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>第一著者（定式化・実装・実験）</dd></div>
+          <div><dt>Publication</dt><dd>APSIPA ASC 2026（採択）</dd></div>
+          <div><dt>Authors</dt><dd>Kazuma Ohgo, Hiroyuki Ueda, Yosuke Ito, Kazuyoshi Yoshii</dd></div>
+          <div><dt>Field</dt><dd>音響信号処理・機械学習</dd></div>
+        </dl>
+        <ul class="tags"><li>音響信号処理</li><li>統計モデル</li><li>微分可能シミュレーション</li><li>最尤推定</li><li>Python</li></ul>
+
+        <figure class="figure">
+          <svg viewBox="0 0 320 200" role="img" aria-label="部屋の中の音源から聴取者へ、直接音と壁での反射音が届く様子。反射音は壁の外側にある鏡像音源から届く音として計算する概念図">
+            <rect class="m-stroke" x="120" y="26" width="176" height="148"/>
+            <text class="m-text" x="128" y="42">WALLS α</text>
+            <circle class="m-ghost" cx="66" cy="74" r="8"/>
+            <text class="m-text" x="66" y="98" text-anchor="middle">IMAGE</text>
+            <text class="m-text" x="66" y="109" text-anchor="middle">SOURCE</text>
+            <line class="m-dash" x1="74.1" y1="76.7" x2="120" y2="92"/>
+            <circle class="m-ink" cx="170" cy="74" r="8"/>
+            <text class="m-text" x="170" y="62" text-anchor="middle">SOURCE</text>
+            <path class="m-stroke" d="M177.2 79.4 L240 127 M232 126 L240 127 L236.8 119.6"/>
+            <text class="m-text" x="214" y="98">DIRECT</text>
+            <path class="m-stroke" d="M161.5 77 L120 92 L237.8 131.3 M229.9 132.9 L237.8 131.3 L232.5 125.3"/>
+            <text class="m-text" x="138" y="136">REFLECTION</text>
+            <circle class="m-ink" cx="120" cy="92" r="2.5"/>
+            <circle class="m-paper" cx="252" cy="136" r="13"/>
+            <ellipse class="m-ink" cx="238.5" cy="136" rx="2.5" ry="5"/>
+            <ellipse class="m-ink" cx="265.5" cy="136" rx="2.5" ry="5"/>
+            <text class="m-text" x="252" y="164" text-anchor="middle">LISTENER</text>
+            <text class="m-text-ink" x="262" y="113">HRTF</text>
+          </svg>
+          <figcaption>直接音だけでなく、壁で反射した音（鏡像音源から届く音）にも、到来方向ごとのHRTFがかかる（概念図）</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <div class="container doc">
+      <nav class="toc" aria-label="目次">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#tech-stack">Tech Stack</a></li>
+          <li><a href="#my-role">My Role</a></li>
+          <li><a href="#challenges">Challenges</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#links">Links</a></li>
+        </ol>
+      </nav>
+
+      <div class="doc-body">
+        <section class="doc-section" id="overview">
+          <p class="section-label">Overview</p>
+          <h2>何が推定できると、何がうれしいのか</h2>
+          <p>人は、左右の耳に届く音のわずかな違いから、音の方向や距離を感じ取っています。この「頭や耳の形による音の変化」を表すのが頭部伝達関数（HRTF）で、その形は人によって異なります。</p>
+          <p>自分のHRTFが分かれば、VR／ARやヘッドホンで「本当にその場所から聞こえる」立体音響を再現できます。しかし、HRTFの測定には無響室などの専用設備と多くの時間・コストが必要です。</p>
+          <p>この研究は、普通の部屋で録音した音からHRTFを推定できるようにすることで、個人に合った立体音響をより手軽に作れるようにすることを目指しています。</p>
+        </section>
+
+        <section class="doc-section" id="problem">
+          <p class="section-label">Problem</p>
+          <h2>課題</h2>
+          <p>普通の部屋で録音した音には、頭部による変化（HRTF）と、壁・床・天井での反射や残響による変化（室内伝達関数、RTF）が掛け合わさって含まれています。観測された音から2つを切り分けるのは、解が一意に定まらない不良設定問題です。</p>
+          <p>従来の手法の多くは、部屋の影響を取り除くべきノイズとして扱うか、簡単なモデルで近似していました。しかし実際の初期反射は、それぞれ特定の方向から耳に届き、その方向のHRTFの影響を受けています。反射音を単なる残響として扱うと、この空間的な手がかりを捨ててしまいます。</p>
+        </section>
+
+        <section class="doc-section" id="solution">
+          <p class="section-label">Solution</p>
+          <h2>提案手法</h2>
+          <p>部屋の物理モデルとHRTFのモデルを1つの確率的な生成モデルにまとめ、反射音も手がかりとして使いながら、両方を同時に推定します。</p>
+          <ol class="points">
+            <li>
+              <h3><span class="n">01</span>RTF：微分可能な鏡像法（Image Source Method）</h3>
+              <p>直接音と初期反射を、壁の向こう側にある「鏡像音源」から届く音として幾何的に計算し、反射ごとの到来方向を求めます。各経路は、距離による減衰、6面の壁の吸音率による減衰、位相の遅れで表します。鏡像法を微分可能な形で扱うことで、壁の吸音率を勾配法で直接最適化できます。</p>
+            </li>
+            <li>
+              <h3><span class="n">02</span>HRTF：実測HRTFの基底による表現</h3>
+              <p>推定したいHRTFを、既存データベースの実測HRTFから作った基底の線形結合で表し、その重みを推定します。解の探索範囲を物理的にありうる範囲に絞ることで、不良設定性を緩和します。反射ごとに、その到来方向に対応するHRTFを適用します。</p>
+            </li>
+            <li>
+              <h3><span class="n">03</span>空間共分散に基づく最尤推定</h3>
+              <p>観測信号を多変量複素ガウス分布でモデル化し、物理モデルから作る両耳間の空間共分散に、拡散音やモデル誤差を吸収する項を加えます。対数尤度を最大化して、吸音率とHRTFの重みを同時に推定します。処理全体が微分可能なため、勾配法でまとめて最適化できます。</p>
+            </li>
+          </ol>
+          <div class="math" role="math" aria-label="両耳の伝達関数と空間共分散のモデル式">
+            <span class="vec">b</span><sub><var>f</var></sub>(<var>α</var>, <span class="vec">w</span>) = Σ<sub><var>i</var></sub> <var>h</var><sub><var>f</var>,<var>i</var></sub>(<var>α</var>) · <span class="vec">ĝ</span><sub><var>f</var></sub>(Ω<sub><var>i</var></sub>, <span class="vec">w</span>)<br>
+            <span class="vec">Σ</span><sub><var>f</var></sub> = <var>σ</var><sub><var>s</var></sub><sup>2</sup> <span class="vec">b</span><sub><var>f</var></sub><span class="vec">b</span><sub><var>f</var></sub><sup>H</sup> + <var>β</var><span class="vec">I</span>
+          </div>
+          <p class="math-caption">反射 <var>i</var> ごとに到来方向 Ω<sub><var>i</var></sub> のHRTFを適用した両耳の伝達関数（上）と、観測信号の空間共分散モデル（下）。<var>α</var>：壁の吸音率、<span class="vec">w</span>：HRTF基底の重み。</p>
+        </section>
+
+        <section class="doc-section" id="architecture">
+          <p class="section-label">Architecture</p>
+          <h2>推定処理の流れ</h2>
+          <ol class="flow">
+            <li>
+              <strong>入力：両耳で録音した信号（バイノーラル録音）</strong>
+              <p>複数の位置で録音。音源・マイク（耳）の位置、音源信号、部屋の寸法は既知とする</p>
+            </li>
+            <li>
+              <strong>短時間フーリエ変換（STFT）</strong>
+              <p>周波数ごとの信号として扱う</p>
+            </li>
+            <li>
+              <strong>物理モデルで伝達関数を構成</strong>
+              <div class="alt">
+                <div><b>RTF — 吸音率 α</b>微分可能な鏡像法で、反射ごとの減衰・遅延・到来方向を計算</div>
+                <div><b>HRTF — 重み w</b>実測HRTFの基底の線形結合で、到来方向ごとのHRTFを表現</div>
+              </div>
+            </li>
+            <li>
+              <strong>空間共分散モデル</strong>
+              <p>反射ごとにHRTFを適用して足し合わせ、複素ガウス分布の共分散を構成</p>
+            </li>
+            <li>
+              <strong>対数尤度の最大化</strong>
+              <p>勾配法で α と w を同時に更新</p>
+            </li>
+            <li>
+              <strong>出力：推定したHRTFとRTF（壁の吸音率）</strong>
+            </li>
+          </ol>
+        </section>
+
+        <section class="doc-section" id="tech-stack">
+          <p class="section-label">Tech Stack</p>
+          <h2>使用技術</h2>
+          <ul class="stack">
+            <li><b>Python</b><span>実装全体</span></li>
+            <li><b>PyTorch</b><span>自動微分による勾配最適化</span></li>
+            <li><b>NumPy / SciPy</b><span>信号処理・数値計算</span></li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="my-role">
+          <p class="section-label">My Role</p>
+          <h2>担当範囲</h2>
+          <p>第一著者として、課題の設定、提案手法の設計と定式化・実装、シミュレーション実験と評価を担当しました。</p>
+          <p>室内音響や空間音響、統計的信号処理の知識は文献を読みながら自ら学び、音響分野の専門的な観点については共著者の研究者から助言を受けて研究を進めました。</p>
+        </section>
+
+        <section class="doc-section" id="challenges">
+          <p class="section-label">Challenges</p>
+          <h2>難しかった点と工夫</h2>
+          <h3>音響の専門知識の習得</h3>
+          <p>室内音響（鏡像法）、HRTF、統計的信号処理という複数分野の知識が必要でした。文献を読み込み、専門分野の異なる研究者に相談しながら理解を深めました。</p>
+          <h3>複数モデルの統合</h3>
+          <p>鏡像法・HRTFの基底・統計モデルという性質の異なるモデルを、1つの微分可能な生成モデルとして矛盾なくつなぐ必要がありました。反射ごとに到来方向のHRTFを適用することで、反射音まで物理的に一貫した観測モデルにしています。</p>
+          <h3>最適化と評価の設計</h3>
+          <p>不良設定問題のため、探索範囲をどう制約するか、どの指標で評価するか（吸音率の誤差・SDR・LSD）が結果の解釈を大きく左右します。</p>
+        </section>
+
+        <section class="doc-section" id="results">
+          <p class="section-label">Results</p>
+          <h2>実験結果</h2>
+          <p>シミュレーションで作成した室内の観測信号を用い、音源・マイクの位置と音源信号を既知として評価しました。</p>
+          <div class="stats">
+            <div class="stat key">
+              <div class="k">Absorption MAE ↓</div>
+              <div class="v">0.094 → 0.064</div>
+              <div class="d">壁の吸音率の推定誤差。比較手法 → 提案手法</div>
+            </div>
+            <div class="stat">
+              <div class="k">SDR ↑</div>
+              <div class="v">改善</div>
+              <div class="d">再構成した波形の形の近さ</div>
+            </div>
+            <div class="stat">
+              <div class="k">LSD ↓</div>
+              <div class="v">課題</div>
+              <div class="d">振幅スペクトルの近さは比較手法に届かず</div>
+            </div>
+          </div>
+          <p>吸音率の推定誤差（MAE）は比較手法の 0.094 から 0.064 に改善し、再構成した波形の形の近さ（SDR）も向上しました。一方で、振幅スペクトルの近さ（LSD）は比較手法を下回っており、より表現力の高いHRTFモデルや損失関数の再設計を今後の課題としています。</p>
+          <p>本研究の成果は、査読付き国際会議 <strong>APSIPA ASC 2026</strong> に論文として採択されました。</p>
+        </section>
+
+        <section class="doc-section" id="media">
+          <p class="section-label">Media</p>
+          <h2>図・資料</h2>
+          <div class="placeholder">
+            <span class="mono-label">Figures — coming soon</span>
+            <span>実験結果の比較グラフと発表資料は、論文の公開後に掲載予定です。</span>
+          </div>
+        </section>
+
+        <section class="doc-section" id="links">
+          <p class="section-label">Links</p>
+          <h2>リンク</h2>
+          <ul class="link-list">
+            <li><span class="k">Paper</span><span class="pending">会議録の公開後に掲載予定</span></li>
+            <li><span class="k">Slides</span><span class="pending">発表後に掲載予定</span></li>
+            <li><span class="k">Code</span><span class="pending">非公開</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="more-projects">
+      <div class="container">
+        <h2 class="subhead">Other Projects</h2>
+        <div class="more-grid">
+          <a href="/projects/travel-planner/">
+            <p class="card-meta"><span>01</span><span>Personal Development / Web App</span></p>
+            <strong>旅行計画Webアプリ →</strong>
+          </a>
+          <a href="/projects/location-radio/">
+            <p class="card-meta"><span>03</span><span>Personal Development / iOS</span></p>
+            <strong>Location Radio →</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Kazuma Ohgo</span>
+      <a href="https://github.com/kazuma0105" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
