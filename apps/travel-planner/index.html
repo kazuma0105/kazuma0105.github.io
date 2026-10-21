@@ -83,6 +83,7 @@
       <nav class="toc" aria-label="目次">
         <ol>
           <li><a href="#overview">Overview</a></li>
+          <li><a href="#screens">Screens</a></li>
           <li><a href="#problem">Problem</a></li>
           <li><a href="#solution">Solution</a></li>
           <li><a href="#architecture">Architecture</a></li>
@@ -90,7 +91,6 @@
           <li><a href="#my-role">My Role</a></li>
           <li><a href="#challenges">Challenges</a></li>
           <li><a href="#results">Results</a></li>
-          <li><a href="#media">Media</a></li>
           <li><a href="#links">Links</a></li>
         </ol>
       </nav>
@@ -101,6 +101,26 @@
           <h2>何を作ったか</h2>
           <p>京都旅行を想定した旅行計画アプリです。行き先の条件をフォームに入力する代わりに、観光地のカードを1枚ずつ「行きたい」「パス」で仕分けるだけで好みを推定し、「1日目 午前／午後」のような予定表を自動で作ります。</p>
           <p>少ない操作で、自分の好みに合った旅程のたたき台が手に入ることを目指しました。</p>
+        </section>
+
+        <section class="doc-section" id="screens">
+          <p class="section-label">Screens</p>
+          <h2>アプリの画面</h2>
+          <p class="muted">公開中のデモの画面です。画像を押すと原寸で開きます。</p>
+          <div class="screens">
+            <figure class="screen">
+              <a href="/assets/apps/travel-planner/screen-1.jpg" target="_blank" rel="noopener"><img src="/assets/apps/travel-planner/screen-1.jpg" width="1600" height="1000" loading="lazy" alt="旅行計画アプリの最初の画面。左に旅行日数のスライダーと回答状況、中央に先斗町のカードと「パス」「行きたい」ボタン、右に「見えてきた好み」の欄がある。"></a>
+              <figcaption><b>01 カードで好みを伝える</b>旅行日数を決め、観光地カードに「行きたい」か「パス」で答えます（キーボードの ← → でも回答できます）。</figcaption>
+            </figure>
+            <figure class="screen">
+              <a href="/assets/apps/travel-planner/screen-2.jpg" target="_blank" rel="noopener"><img src="/assets/apps/travel-planner/screen-2.jpg" width="1600" height="1000" loading="lazy" alt="3枚に答えた後の画面。右の欄に先斗町・京都鉄道博物館が「行きたい」、南禅寺が「パス」として並び、惹かれている特徴と避けたい特徴のタグが表示されている。"></a>
+              <figcaption><b>02 好みが見えてくる</b>答えるたびに、右側に「惹かれている特徴」と「避けたい特徴」が集まっていきます。</figcaption>
+            </figure>
+            <figure class="screen">
+              <a href="/assets/apps/travel-planner/screen-3.jpg" target="_blank" rel="noopener"><img src="/assets/apps/travel-planner/screen-3.jpg" width="1600" height="2341" loading="lazy" alt="AIが作成した4日間の京都旅程。1日目は錦市場と先斗町、2日目は梅小路公園と京都鉄道博物館、3日目は鴨川デルタと京都水族館、4日目は京都国立博物館と嵐山で、最後に旅のメモがある。"></a>
+              <figcaption><b>03 旅程を受け取る</b>5枚に答えると、好みに近い8か所を4日間の午前／午後に振り分けた予定表ができます。各スポットには相性と選んだ理由が付きます。</figcaption>
+            </figure>
+          </div>
         </section>
 
         <section class="doc-section" id="problem">
@@ -211,15 +231,6 @@
             <li>画像付きカードへの変更</li>
             <li>天気や混雑情報を考慮した推薦</li>
           </ul>
-        </section>
-
-        <section class="doc-section" id="media">
-          <p class="section-label">Media</p>
-          <h2>画面</h2>
-          <div class="placeholder">
-            <span class="mono-label">Screenshots — coming soon</span>
-            <span>カード評価画面・予定表画面のスクリーンショットと、短いデモ動画を掲載予定です。</span>
-          </div>
         </section>
 
         <section class="doc-section" id="links">
