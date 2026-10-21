@@ -41,12 +41,12 @@
         <a class="crumb" href="/#research">← 研究</a>
         <p class="eyebrow">Research — Acoustic Signal Processing / Machine Learning</p>
         <div class="title-row"><h1>微分可能鏡像法に基づく頭部・室内伝達関数の同時推定</h1></div>
-        <p class="en-title">Joint Estimation of Head-Related and Room Transfer Functions Based on Differentiable Image Source Method</p>
+        <p class="en-title">Joint Estimation of Head-Related and Room Transfer Functions Based on the Differentiable Image Source Model</p>
         <p class="lead">普通の部屋で録音した音から、頭や耳による音の変化（HRTF）と、部屋の反射・残響による音の変化（RTF）を同時に推定する研究です。</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>第一著者（定式化・実装・実験）</dd></div>
           <div><dt>Publication</dt><dd>APSIPA ASC 2026（採択）<br>音学シンポジウム 2026<br>第62回 関西合同音声ゼミ（ポスター）</dd></div>
-          <div><dt>Authors</dt><dd>Kazuma Ohgo, Hiroyuki Ueda, Yosuke Ito, Kazuyoshi Yoshii</dd></div>
+          <div><dt>Authors</dt><dd>Kazuma Ohgo, Diego Di Carlo, Hiroyuki Ueda, Aditya Arie Nugraha, Yosuke Ito, Kazuyoshi Yoshii</dd></div>
           <div><dt>Field</dt><dd>音響信号処理・機械学習</dd></div>
         </dl>
         <ul class="tags"><li>音響信号処理</li><li>統計モデル</li><li>微分可能シミュレーション</li><li>最尤推定</li><li>Python</li></ul>
@@ -109,7 +109,7 @@
           <p>部屋の物理モデルとHRTFのモデルを1つの確率的な生成モデルにまとめ、反射音も手がかりとして使いながら、両方を同時に推定します。</p>
           <ol class="points">
             <li>
-              <h3><span class="n">01</span>RTF：微分可能な鏡像法（Image Source Method）</h3>
+              <h3><span class="n">01</span>RTF：微分可能な鏡像法（Image Source Model）</h3>
               <p>直接音と初期反射を、壁の向こう側にある「鏡像音源」から届く音として幾何的に計算し、反射ごとの到来方向を求めます。各経路は、距離による減衰、6面の壁の吸音率による減衰、位相の遅れで表します。鏡像法を微分可能な形で扱うことで、壁の吸音率を勾配法で直接最適化できます。</p>
             </li>
             <li>
