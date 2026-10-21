@@ -43,10 +43,14 @@
         <dl class="facts">
           <div><dt>Role</dt><dd>個人開発（企画・設計・実装・試用）</dd></div>
           <div><dt>Period</dt><dd>2026年6月〜（10月にUIを改修）</dd></div>
-          <div><dt>Status</dt><dd>ソースコードを GitHub で公開</dd></div>
+          <div><dt>Status</dt><dd>デモ公開中・ソースコードを GitHub で公開</dd></div>
           <div><dt>Users</dt><dd>7名が試用</dd></div>
         </dl>
         <ul class="tags"><li>Python</li><li>Streamlit</li><li>pandas</li><li>OpenAI Embeddings</li><li>Structured Outputs</li></ul>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="https://kyoto-travel-rag-fdkbcbrw5jvkpex6gjovsc.streamlit.app/" target="_blank" rel="noopener">デモを開く <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/kazuma0105/kyoto-travel-rag" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
 
         <figure class="figure">
           <svg viewBox="0 0 320 200" role="img" aria-label="観光地カードを行きたい・パスで仕分け、好みに合う観光地で日ごとの予定表を作る流れの概念図">
@@ -175,6 +179,7 @@
             <li><b>pandas</b><span>観光地データの読み込みと加工</span></li>
             <li><b>OpenAI API</b><span>text-embedding-3-small（好みの推定）、gpt-4o-mini（予定表の生成、Structured Outputs）</span></li>
             <li><b>python-dotenv</b><span>APIキーなどの設定の読み込み</span></li>
+            <li><b>Streamlit Community Cloud</b><span>デモの公開</span></li>
           </ul>
         </section>
 
@@ -222,7 +227,7 @@
           <h2>リンク</h2>
           <ul class="link-list">
             <li><span class="k">GitHub</span><a href="https://github.com/kazuma0105/kyoto-travel-rag" target="_blank" rel="noopener">kazuma0105/kyoto-travel-rag ↗</a></li>
-            <li><span class="k">Demo</span><span class="pending">公開デモはありません（ローカルで実行。手順は README に記載）</span></li>
+            <li><span class="k">Demo</span><a href="https://kyoto-travel-rag-fdkbcbrw5jvkpex6gjovsc.streamlit.app/" target="_blank" rel="noopener">京都観光カード検索（Streamlit） ↗</a></li>
           </ul>
         </section>
       </div>

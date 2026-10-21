@@ -563,6 +563,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   color: var(--muted);
   max-width: 44em;
 }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .project-hero .lead { margin-top: 24px; font-size: 1.125rem; color: var(--muted); max-width: 40em; }
 
 .facts {
